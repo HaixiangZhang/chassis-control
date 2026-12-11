@@ -1,0 +1,27 @@
+#!/bin/sh
+# 禁止直接推送 main / master。
+# 启用方式：git config core.hooksPath .githooks
+# 首次建立远端分支（远端尚不存在）时放行。
+
+zero="0000000000000000000000000000000000000000"
+blocked=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$remote_ref" in
+        refs/heads/main|refs/heads/master|refs/heads/develop)
+            if [ "$remote_sha" = "$zero" ]; then
+                continue          # 远端分支不存在，允许首次创建
+            fi
+            if [ "$local_sha" = "$zero" ]; then
+                continue          # 删除远程分支，允许
+            fi
+            echo "✗ 禁止直接推送到 $remote_ref"
+            echo "  请推送到功能分支并发起合并请求："
+            echo "    git push origin HEAD:refs/heads/feature/你的分支名"
+            blocked=1
+            ;;
+    esac
+done
+
+[ "$blocked" -eq 1 ] && exit 1
+exit 0

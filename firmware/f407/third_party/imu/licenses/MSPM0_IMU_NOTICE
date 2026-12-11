@@ -1,0 +1,13 @@
+ICMM0 firmware
+Copyright (c) 2026 ICMM0 contributors
+
+除下文列出的 TI 文件外，本仓库采用 MIT 许可。见 LICENSE。
+
+下列文件版权归 Texas Instruments Incorporated，采用 BSD-3-Clause，
+许可全文见各文件头部：
+  build/ticlang/device.cmd.genlibs   由 TI SysConfig 生成，未修改
+  build/ticlang/device_linker.cmd    TI 链接脚本，已修改 FLASH origin（0x00000000 → 0x00004000）
+  build/ticlang/device_linker_iap.cmd 由上述 TI 链接脚本改造（FLASH origin → 0x00000000，长度 12 KB）
+
+构建依赖（不在本仓库内）：
+  TI MSPM0 SDK、TI ARM Clang Compiler，按 Texas Instruments 的许可条款使用。
